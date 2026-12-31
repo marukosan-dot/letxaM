@@ -1,0 +1,6 @@
+{
+  "name": "Mega Glass Launcher",
+  "description": "Simulador y estudio personalizable de launcher con efecto cristal, pantalla de bloqueo con profundidad, centro de notificaciones izquierdo, centro de control derecho con controles directos estilo Shizuku, cápsula musical inferior y editor de capas SVG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

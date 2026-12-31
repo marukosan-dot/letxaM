@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-clock: "Antonio", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-clock {
+  font-family: var(--font-clock);
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom crisp scrollbars for phone internals & studio panels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-anim-1 {
+  animation: eq-bar 0.72s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-anim-2 {
+  animation: eq-bar 0.56s ease-in-out infinite 0.14s;
+  transform-origin: bottom;
+}
+.eq-anim-3 {
+  animation: eq-bar 0.84s ease-in-out infinite 0.28s;
+  transform-origin: bottom;
+}
+
+@keyframes slide-up-soft {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-soft {
+  animation: slide-up-soft 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes panel-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes panel-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-panel-left {
+  animation: panel-in-left 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-panel-right {
+  animation: panel-in-right 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-anim-1,
+  .eq-anim-2,
+  .eq-anim-3,
+  .animate-slide-up-soft,
+  .animate-panel-left,
+  .animate-panel-right {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
