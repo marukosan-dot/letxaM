@@ -32,7 +32,7 @@ jobs:
 
       - name: Instalar Capacitor y preparar proyecto Android
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps no-save @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -d "android" ]; then
             npx cap add android
           fi
